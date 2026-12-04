@@ -1,0 +1,54 @@
+import FullPackagePicker from "./FullPackagePicker";
+import CustomPlan from "./CustomPlan";
+import { CheckIcon } from "./Icons";
+import { PRICE_FULL_PACKAGE, formatNaira } from "../lib/pricing";
+
+const INCLUDES = [
+  "The 4 subjects JAMB requires: English plus your 3 choices",
+  "Free activation of the MySchool JAMB CBT software",
+  "Live classes in groups of 10 students or fewer",
+  "Weekly JAMB CBT tests and assignments after every class",
+  "Full 4 subject JAMB mock exams every two weeks",
+  "Monthly mock comparison report for the student and parents",
+];
+
+export default function Pricing() {
+  return (
+    <section className="section">
+      <div className="container">
+        <div className="section__head">
+          <h2>Choose how you want to prepare</h2>
+          <p className="lead">
+            Writing JAMB 2027? Our Full JAMB Package is built for you. Writing
+            WAEC or want a different mix? Build a custom plan below.
+          </p>
+        </div>
+
+        <div className="pricing">
+          <article className="offer">
+            <span className="offer__badge">Recommended for JAMB 2027</span>
+            <h3>Full JAMB Package</h3>
+            <p className="offer__price">
+              <strong>{formatNaira(PRICE_FULL_PACKAGE)}</strong>{" "}
+              <span>/ month</span>
+            </p>
+            <ul className="ticks">
+              {INCLUDES.map((item) => (
+                <li key={item}>
+                  <CheckIcon className="ticks__icon" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <FullPackagePicker />
+        </div>
+
+        <p className="or-divider">or build your own custom plan</p>
+
+        <CustomPlan />
+      </div>
+    </section>
+  );
+}
