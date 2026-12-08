@@ -9,7 +9,7 @@ const INCLUDES = [
   "Live classes in groups of 10 students or fewer",
   "Weekly JAMB CBT tests and assignments after every class",
   "Full 4 subject JAMB mock exams every two weeks",
-  "Monthly mock comparison report for the student and parents",
+  "Monthly mock comparison report for you and your parents",
 ];
 
 export default function Pricing() {
@@ -20,7 +20,7 @@ export default function Pricing() {
           <h2>Choose how you want to prepare</h2>
           <p className="lead">
             Writing JAMB 2027? Our Full JAMB Package is built for you. Writing
-            WAEC or want a different mix? Build a custom plan below.
+            WAEC or NECO, or want a different mix? Build a custom plan below.
           </p>
         </div>
 

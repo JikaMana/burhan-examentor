@@ -1,5 +1,6 @@
-import WhatsAppButton from "./WhatsAppButton";
 import { CheckIcon } from "./Icons";
+
+// const LEARNING_IMAGE = "public/hero-learning.svg";
 
 function Person({ skin, shirt }: { skin: string; shirt: string }) {
   return (
@@ -62,12 +63,8 @@ function LiveClassIllustration() {
           </span>
           <span>
             <strong>Free CBT activation</strong>
-            <small>MySchool JAMB software</small>
+            <small>Full JAMB package students only</small>
           </span>
-        </div>
-        <div className="chip-card chip-card--accent">
-          <strong>+40 marks</strong>
-          <small>example mock to mock gain</small>
         </div>
       </div>
     </div>
@@ -79,17 +76,23 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="hero__note">Classes start January 4 · Limited seats</p>
+          <p className="hero__note">Classes start January 4</p>
           <h1>
             Scared of JAMB 2027? <span className="accent">Don’t panic.</span>
           </h1>
           <p className="lead">
-            ExaMentor trains you for JAMB &amp; WAEC with live virtual classes,
-            small groups and real exam practice. Become exam ready in 3 months.
+            ExaMentor will prepare you for JAMB, WAEC and NECO with live virtual
+            classes, small groups and real exam practice. Become exam ready in 3
+            months.
           </p>
-          <WhatsAppButton button="hero" className="btn--lg">
-            Secure your seat on WhatsApp
-          </WhatsAppButton>
+          {/* <img
+            className="hero__photo"
+            src={LEARNING_IMAGE}
+            alt="A student writing in a notebook at a desk, with a laptop and books beside them"
+            width="800"
+            height="560"
+            fetchPriority="high"
+          /> */}
         </div>
         <LiveClassIllustration />
       </div>

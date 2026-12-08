@@ -1,19 +1,13 @@
 import type { ReactNode } from "react";
-import { GENERAL_MESSAGE } from "../config";
 import { track } from "../lib/analytics";
 import { whatsappUrl } from "../lib/whatsapp";
 import { WhatsAppIcon } from "./Icons";
 
 interface Props {
   /** Which button this is. Sent to analytics on every click. */
-  button:
-    | "top_bar"
-    | "hero"
-    | "final_banner"
-    | "floating"
-    | "full_jamb_package"
-    | "custom_plan";
-  message?: string;
+  button: "final_banner" | "floating" | "full_jamb_package" | "custom_plan";
+  /** The pre-filled WhatsApp message. */
+  message: string;
   children?: ReactNode;
   className?: string;
   disabled?: boolean;
@@ -23,7 +17,7 @@ interface Props {
 /** Every WhatsApp call to action on the page goes through this component. */
 export default function WhatsAppButton({
   button,
-  message = GENERAL_MESSAGE,
+  message,
   children,
   className = "",
   disabled = false,

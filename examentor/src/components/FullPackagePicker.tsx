@@ -3,7 +3,6 @@ import WhatsAppButton from "./WhatsAppButton";
 import { CheckIcon } from "./Icons";
 import { SUBJECTS, subjectName, type SubjectId } from "../data/subjects";
 import { findClash } from "../lib/rules";
-import { PRICE_FULL_PACKAGE, formatNaira } from "../lib/pricing";
 
 const REQUIRED = 3;
 
@@ -29,7 +28,7 @@ function messageFor(picked: SubjectId[]): string {
   const names = SUBJECTS.filter((s) => picked.includes(s.id)).map((s) =>
     s.id === "mathematics" ? "Mathematics (Further Mathematics class)" : s.name,
   );
-  return `Hello ExaMentor, I’d love to register for the Full JAMB Package: English Language, ${names.join(", ")} at ${formatNaira(PRICE_FULL_PACKAGE)} monthly.`;
+  return `Hello ExaMentor, I would like to enroll for the Full JAMB Package. Subjects: English Language, ${names.join(", ")}.`;
 }
 
 export default function FullPackagePicker() {
@@ -95,7 +94,7 @@ export default function FullPackagePicker() {
       <p className="progress" aria-live="polite">
         {full
           ? "You’re all set."
-          : `${picked.length} of ${REQUIRED} subjects chosen. Choose ${remaining} more to register.`}
+          : `${picked.length} of ${REQUIRED} subjects chosen. Choose ${remaining} more to enroll.`}
       </p>
 
       <WhatsAppButton
@@ -104,7 +103,7 @@ export default function FullPackagePicker() {
         disabled={!full}
         className="btn--block"
       >
-        Register on WhatsApp
+        Enroll for JAMB Package
       </WhatsAppButton>
     </div>
   );

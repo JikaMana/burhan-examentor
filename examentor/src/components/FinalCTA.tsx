@@ -1,4 +1,5 @@
 import WhatsAppButton from "./WhatsAppButton";
+import { ENROLL_HELP_MESSAGE } from "../config";
 
 export default function FinalCTA() {
   return (
@@ -9,7 +10,11 @@ export default function FinalCTA() {
           Classes start January 4 and seats are limited. Message us on WhatsApp
           to secure yours today.
         </p>
-        <WhatsAppButton button="final_banner" className="btn--lg">
+        <WhatsAppButton
+          button="final_banner"
+          message={ENROLL_HELP_MESSAGE}
+          className="btn--lg"
+        >
           Message us on WhatsApp
         </WhatsAppButton>
         <p className="final__tagline">Learn, Understand &amp; Excel.</p>

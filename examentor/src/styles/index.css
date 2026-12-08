@@ -6,11 +6,11 @@
 
 /* 1. Tokens ---------------------------------------------------------------- */
 :root {
-  --ink: #0f1b33;
+  --ink: #081423;
   --text: #3b4357;
   --muted: #667085;
-  --brown: #8c4a34;
-  --clay: #c25e3e;
+  --brown: #d97d5a;
+  --clay: #c15f3c;
   --clay-deep: #a44a2d;
   --paper: #ffffff;
   --cream: #fbf5ee;
@@ -241,14 +241,26 @@ button {
   cursor: not-allowed;
 }
 
-.btn--round {
+.btn--float {
   width: 60px;
   height: 60px;
   padding: 0;
   box-shadow: 0 12px 28px -8px rgba(5, 46, 22, 0.55);
 }
-.btn--round .btn__icon {
+.btn--float .btn__icon {
   font-size: 1.9rem;
+}
+.btn--float__label {
+  display: none;
+}
+@media (min-width: 640px) {
+  .btn--float {
+    width: auto;
+    padding: 0 22px 0 16px;
+  }
+  .btn--float__label {
+    display: inline;
+  }
 }
 
 /* 5. Top bar --------------------------------------------------------------- */
@@ -267,17 +279,35 @@ button {
   gap: 12px;
   min-height: var(--topbar-h);
 }
-.topbar__actions {
+.brand {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  text-decoration: none;
+}
+.brand__partner {
+  display: block;
+  width: auto;
+  height: 22px;
+}
+@media (min-width: 640px) {
+  .brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand__partner {
+    height: 34px;
+    padding-left: 16px;
+    border-left: 1px solid var(--line);
+  }
 }
 
 .logo {
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.03em;
-  text-decoration: none;
   line-height: 1;
 }
 .logo__exa {
@@ -315,6 +345,13 @@ button {
 }
 .hero .lead {
   margin-bottom: 30px;
+}
+.hero__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 /* Live class illustration */
@@ -466,14 +503,7 @@ button {
 }
 
 .live__chips {
-  display: grid;
-  gap: 10px;
   margin-top: 14px;
-}
-@media (min-width: 520px) {
-  .live__chips {
-    grid-template-columns: 1.2fr 1fr;
-  }
 }
 .chip-card {
   display: flex;
@@ -505,18 +535,6 @@ button {
   background: var(--ok);
   color: #fff;
   font-size: 1.1rem;
-}
-.chip-card--accent {
-  display: block;
-  border-color: transparent;
-  background: var(--clay);
-}
-.chip-card--accent strong {
-  color: #fff;
-  font-size: 1.4rem;
-}
-.chip-card--accent small {
-  color: #fde9df;
 }
 
 /* 7. Sections -------------------------------------------------------------- */
@@ -593,6 +611,12 @@ button {
 .feature p {
   color: var(--text);
   font-size: 0.975rem;
+}
+.feature .feature__note {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brown);
 }
 
 .chips {

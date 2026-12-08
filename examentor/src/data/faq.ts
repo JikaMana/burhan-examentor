@@ -6,7 +6,7 @@ export interface FaqItem {
 export const FAQ: FaqItem[] = [
   {
     q: "Who is ExaMentor for?",
-    a: "Students preparing for JAMB or WAEC 2027, including SS3 students and repeaters.",
+    a: "Students preparing for JAMB, WAEC or NECO 2027, including SS3 students and repeaters.",
   },
   {
     q: "When do classes start and how long is the programme?",
@@ -26,7 +26,11 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "What is the JAMB CBT simulation?",
-    a: "It’s practice software that works like the real JAMB computer based test. We’ll give you free access to the MySchool CBT software, where you take your weekly tests and mock exams, so exam day feels familiar.",
+    a: "It’s practice software that works like the real JAMB computer based test. Students on the Full JAMB package get free access to the MySchool CBT software, where you take your weekly tests and mock exams, so exam day feels familiar.",
+  },
+  {
+    q: "Is the CBT software free?",
+    a: "Yes, but only for students on the Full JAMB package. Students who choose custom subjects do not get free access.",
   },
   {
     q: "How will my parents know how I’m doing?",

@@ -12,6 +12,7 @@ const POINTS: {
   icon: ComponentType<{ className?: string }>;
   title: string;
   text: string;
+  note?: string;
 }[] = [
   {
     icon: UsersIcon,
@@ -26,12 +27,13 @@ const POINTS: {
   {
     icon: MonitorIcon,
     title: "Weekly JAMB CBT tests",
-    text: "Get used to the real computer based exam, with free access to our JAMB CBT simulation software.",
+    text: "Practice using JAMB CBT simulation software for free.",
+    note: "Free for Full JAMB package students only.",
   },
   {
     icon: TargetIcon,
     title: "Full JAMB mock exams",
-    text: "Four subject, 2 hour mocks every two weeks to build speed and stamina.",
+    text: "Take a full JAMB mock exam every two weeks.",
   },
   {
     icon: ChartIcon,
@@ -57,13 +59,14 @@ export default function WhyExaMentor() {
           </p>
         </div>
         <ul className="features">
-          {POINTS.map(({ icon: Icon, title, text }) => (
+          {POINTS.map(({ icon: Icon, title, text, note }) => (
             <li className="feature" key={title}>
               <span className="feature__icon">
                 <Icon />
               </span>
               <h3>{title}</h3>
               <p>{text}</p>
+              {note && <p className="feature__note">{note}</p>}
             </li>
           ))}
         </ul>

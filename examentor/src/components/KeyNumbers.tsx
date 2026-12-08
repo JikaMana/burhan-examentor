@@ -1,5 +1,5 @@
 const NUMBERS = [
-  { value: "3", label: "months to exam ready" },
+  { value: "3", label: "months intensive prep" },
   { value: "9", label: "subjects offered" },
   { value: "10", label: "students max per class" },
   { value: "2", label: "classes every week" },
