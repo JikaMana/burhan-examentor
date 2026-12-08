@@ -15,7 +15,7 @@ export default function TopBar({
         >
           <img
             className="logo-pic"
-            src="public/og-preview.jpeg"
+            src="/og-preview.jpeg"
             height={70}
             width={70}
           />
