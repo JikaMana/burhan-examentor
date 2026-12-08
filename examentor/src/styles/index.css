@@ -29,7 +29,7 @@
   --shadow: 0 24px 48px -28px rgba(15, 27, 51, 0.4);
 
   --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --topbar-h: 64px;
+  --topbar-h: 54px;
 }
 
 /* 2. Base ------------------------------------------------------------------ */
@@ -283,20 +283,11 @@ button {
 .brand {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+
   min-width: 0;
   text-decoration: none;
 }
-/* "BURHAN TUTORS" wordmark: set in text so it stays sharp on every screen. */
-.brand__partner {
-  display: block;
-  font-size: 0.66rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
+
 .brand__partner span + span {
   color: var(--logo-orange);
 }
@@ -304,7 +295,7 @@ button {
   .brand {
     flex-direction: row;
     align-items: center;
-    gap: 16px;
+    gap: 13px;
   }
   .brand__partner {
     padding: 8px 0 8px 16px;

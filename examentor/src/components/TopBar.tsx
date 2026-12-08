@@ -13,12 +13,15 @@ export default function TopBar({
           href="#top"
           aria-label="ExaMentor by Burhan Tutors, back to top"
         >
+          <img
+            className="logo-pic"
+            src="public/og-preview.jpeg"
+            height={70}
+            width={70}
+          />
           <span className="logo">
             <span className="logo__exa">Exa</span>
             <span className="logo__mentor">Mentor</span>
-          </span>
-          <span className="brand__partner">
-            <span>Burhan</span> <span>Tutors</span>
           </span>
         </a>
         <button
