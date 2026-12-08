@@ -6,12 +6,13 @@
 
 /* 1. Tokens ---------------------------------------------------------------- */
 :root {
-  --ink: #081423;
+  --ink: #0f1b33;
   --text: #3b4357;
   --muted: #667085;
-  --brown: #d97d5a;
-  --clay: #c15f3c;
+  --brown: #8c4a34;
+  --clay: #c25e3e;
   --clay-deep: #a44a2d;
+  --logo-orange: #bf532c; /* Burhan Tutors orange, darkened slightly so it passes contrast on white */
   --paper: #ffffff;
   --cream: #fbf5ee;
   --sand: #efe1d3;
@@ -286,10 +287,18 @@ button {
   min-width: 0;
   text-decoration: none;
 }
+/* "BURHAN TUTORS" wordmark: set in text so it stays sharp on every screen. */
 .brand__partner {
   display: block;
-  width: auto;
-  height: 22px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.brand__partner span + span {
+  color: var(--logo-orange);
 }
 @media (min-width: 640px) {
   .brand {
@@ -298,9 +307,9 @@ button {
     gap: 16px;
   }
   .brand__partner {
-    height: 34px;
-    padding-left: 16px;
+    padding: 8px 0 8px 16px;
     border-left: 1px solid var(--line);
+    font-size: 0.95rem;
   }
 }
 

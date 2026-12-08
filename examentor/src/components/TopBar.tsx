@@ -17,6 +17,9 @@ export default function TopBar({
             <span className="logo__exa">Exa</span>
             <span className="logo__mentor">Mentor</span>
           </span>
+          <span className="brand__partner">
+            <span>Burhan</span> <span>Tutors</span>
+          </span>
         </a>
         <button
           type="button"
