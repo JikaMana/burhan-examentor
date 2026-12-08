@@ -243,25 +243,12 @@ button {
 }
 
 .btn--float {
-  width: 60px;
-  height: 60px;
-  padding: 0;
+  height: 56px;
+  padding: 0 20px 0 14px;
   box-shadow: 0 12px 28px -8px rgba(5, 46, 22, 0.55);
 }
 .btn--float .btn__icon {
-  font-size: 1.9rem;
-}
-.btn--float__label {
-  display: none;
-}
-@media (min-width: 640px) {
-  .btn--float {
-    width: auto;
-    padding: 0 22px 0 16px;
-  }
-  .btn--float__label {
-    display: inline;
-  }
+  font-size: 1.75rem;
 }
 
 /* 5. Top bar --------------------------------------------------------------- */
