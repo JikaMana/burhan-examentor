@@ -21,4 +21,4 @@ export const ENROLL_HELP_MESSAGE =
  * URL is set, that section shrinks to one paragraph and a "Go to Assessment Platform"
  * button that opens this link.
  */
-export const ASSESSMENT_PLATFORM_URL = "";
+export const ASSESSMENT_PLATFORM_URL = "app.examentor.burhantutors.com";
