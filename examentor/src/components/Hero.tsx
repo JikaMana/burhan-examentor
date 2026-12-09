@@ -1,6 +1,6 @@
 import { CheckIcon } from "./Icons";
 
-// const LEARNING_IMAGE = "public/hero-learning.svg";
+const LEARNING_IMAGE = "/hero.webp";
 
 function Person({ skin, shirt }: { skin: string; shirt: string }) {
   return (
@@ -14,6 +14,7 @@ function Person({ skin, shirt }: { skin: string; shirt: string }) {
   );
 }
 
+/** A small illustration of a live class: the teacher, three students and a CBT score. */
 function LiveClassIllustration() {
   return (
     <div
@@ -85,14 +86,14 @@ export default function Hero() {
             classes, small groups and real exam practice. Become exam ready in 3
             months.
           </p>
-          {/* <img
+          <img
             className="hero__photo"
             src={LEARNING_IMAGE}
-            alt="A student writing in a notebook at a desk, with a laptop and books beside them"
-            width="800"
-            height="560"
+            alt="A student in a school shirt taking notes while watching a live maths class on a laptop"
+            width="1080"
+            height="607"
             fetchPriority="high"
-          /> */}
+          />
         </div>
         <LiveClassIllustration />
       </div>

@@ -243,12 +243,38 @@ button {
 }
 
 .btn--float {
-  height: 56px;
-  padding: 0 20px 0 14px;
+  position: relative;
+  width: 55px;
+  height: 55px;
+  padding: 0;
   box-shadow: 0 12px 28px -8px rgba(5, 46, 22, 0.55);
 }
 .btn--float .btn__icon {
-  font-size: 1.75rem;
+  font-size: 1.9rem;
+}
+
+/* "Questions?" bubble that floats above the round button */
+.btn--float__label {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -8px rgba(15, 27, 51, 0.6);
+}
+.btn--float__label::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 24px;
+  border: 6px solid transparent;
+  border-top-color: var(--ink);
 }
 
 /* 5. Top bar --------------------------------------------------------------- */
