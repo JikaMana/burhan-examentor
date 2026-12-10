@@ -13,6 +13,10 @@ const MOCKS = [
 ];
 const MOCK_SCALE = 250;
 
+const platformHref = /^https?:\/\//.test(ASSESSMENT_PLATFORM_URL)
+  ? ASSESSMENT_PLATFORM_URL
+  : `https://${ASSESSMENT_PLATFORM_URL}`;
+
 export default function Assessment() {
   if (ASSESSMENT_PLATFORM_URL) {
     return (
@@ -26,7 +30,7 @@ export default function Assessment() {
             </p>
             <a
               className="btn btn--ghost"
-              href={ASSESSMENT_PLATFORM_URL}
+              href={platformHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("assessment_platform_click")}
