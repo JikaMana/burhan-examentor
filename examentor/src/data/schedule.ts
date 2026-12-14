@@ -32,7 +32,7 @@ export const SCHEDULE: ScheduleRow[] = [
     class2: "Tuesday, 7:30 PM to 8:30 PM",
   },
   {
-    subject: "Chemistry",
+    subject: "Physics",
     class1: "Sunday, 2:00 PM to 3:30 PM",
     class2: "Thursday, 5:30 PM to 6:30 PM",
   },
@@ -42,7 +42,7 @@ export const SCHEDULE: ScheduleRow[] = [
     class2: "Thursday, 5:30 PM to 6:30 PM",
   },
   {
-    subject: "Physics",
+    subject: "Chemistry",
     class1: "Sunday, 4:30 PM to 6:00 PM",
     class2: "Wednesday, 5:30 PM to 6:30 PM",
   },
