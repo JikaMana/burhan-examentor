@@ -13,9 +13,11 @@ import Footer from "./components/Footer";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import ScheduleModal from "./components/ScheduleModal";
 import { track } from "./lib/analytics";
+import { useRevealObserver } from "./lib/motion";
 
 export default function App() {
   const [scheduleOpen, setScheduleOpen] = useState(false);
+  useRevealObserver();
 
   const openSchedule = (source: string) => {
     track("schedule_open", { button: source });
@@ -29,7 +31,7 @@ export default function App() {
       </a>
       <TopBar onOpenSchedule={() => openSchedule("top_bar")} />
       <main id="main">
-        <Hero />
+        <Hero onOpenSchedule={() => openSchedule("hero")} />
         <KeyNumbers />
         <WhyExaMentor />
         <Subjects />

@@ -1,4 +1,6 @@
+import { useCallback, useState } from "react";
 import { CalendarIcon } from "./Icons";
+import { stagger, useScrollProgress } from "../lib/motion";
 
 const STEPS = [
   {
@@ -28,10 +30,18 @@ export default function HowItWorks({
 }: {
   onOpenSchedule: () => void;
 }) {
+  const [lit, setLit] = useState(0);
+  const onProgress = useCallback((p: number) => {
+    const count = p > 0.02 ? Math.floor(p * (STEPS.length - 1)) + 1 : 0;
+    setLit((prev) => (prev === count ? prev : count));
+  }, []);
+  const stepsRef = useScrollProgress<HTMLOListElement>(onProgress);
+
   return (
-    <section className="section">
+    <section className="section" id="week">
       <div className="container">
-        <div className="section__head">
+        <div className="section__head" data-reveal>
+          <p className="eyebrow">How it works</p>
           <h2>Your week with ExaMentor</h2>
           <p className="lead">
             Every subject has one weekend class, one weekday class and one JAMB
@@ -46,9 +56,14 @@ export default function HowItWorks({
             See full schedule
           </button>
         </div>
-        <ol className="steps">
+        <ol className="steps" ref={stepsRef}>
           {STEPS.map((s, i) => (
-            <li className="step" key={s.title}>
+            <li
+              className={`step${i < lit ? " is-lit" : ""}`}
+              key={s.title}
+              data-reveal
+              style={stagger(i)}
+            >
               <span className="step__num" aria-hidden="true">
                 {i + 1}
               </span>

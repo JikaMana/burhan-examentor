@@ -45,7 +45,7 @@ export default function FullPackagePicker() {
     });
 
   return (
-    <div className="panel picker">
+    <div className="panel picker" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
       <h3>Build your Full JAMB package</h3>
       <p className="tip">
         JAMB candidates write English plus three subjects. English is already
@@ -76,7 +76,11 @@ export default function FullPackagePicker() {
                 onClick={() => toggle(id)}
               >
                 <span className="option__name">{subjectName(id)}</span>
-                {selected && <CheckIcon className="option__check" />}
+                {selected && (
+                  <span className="option__check">
+                    <CheckIcon />
+                  </span>
+                )}
                 {clash && (
                   <span className="option__why">
                     Clashes with {subjectName(clash)}
@@ -91,6 +95,11 @@ export default function FullPackagePicker() {
         })}
       </ul>
 
+      <div className="pips" aria-hidden="true">
+        {Array.from({ length: REQUIRED }, (_, i) => (
+          <span key={i} className={`pip${i < picked.length ? " is-on" : ""}`} />
+        ))}
+      </div>
       <p className="progress" aria-live="polite">
         {full
           ? "You’re all set."

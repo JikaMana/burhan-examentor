@@ -1,10 +1,20 @@
+import { useEffect, useState } from "react";
 import WhatsAppButton from "./WhatsAppButton";
 import { QUESTION_MESSAGE } from "../config";
 
-/** Stays on screen at all times (see .float in index.css). For general questions only. */
+/** Slides in once the visitor has scrolled past the hero (see .float in index.css). */
 export default function FloatingWhatsApp() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 420);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <div className="float">
+    <div className={`float${visible ? " is-visible" : ""}`}>
       <WhatsAppButton
         button="floating"
         message={QUESTION_MESSAGE}
