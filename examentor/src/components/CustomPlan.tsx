@@ -3,6 +3,7 @@ import WhatsAppButton from "./WhatsAppButton";
 import { CheckIcon } from "./Icons";
 import { SUBJECTS, subjectName, type SubjectId } from "../data/subjects";
 import { findClash } from "../lib/rules";
+import { useTween } from "../lib/motion";
 import {
   DISCOUNT_FROM,
   MAX_CUSTOM_SUBJECTS,
@@ -33,6 +34,8 @@ export default function CustomPlan() {
   );
   const lines = priceLines(ordered);
   const fee = monthlyFee(ordered);
+  const shownFee = useTween(fee);
+  const shownTotal = useTween(fee * PLAN_MONTHS);
 
   let hint: string;
   if (count === 0)
@@ -46,7 +49,7 @@ export default function CustomPlan() {
   const message = `Hello ExaMentor, I would like to enroll with a custom plan. Subjects: ${ordered.map(subjectName).join(", ")}. Estimated fee: ${formatNaira(fee)} per month.`;
 
   return (
-    <div className="custom panel">
+    <div className="custom panel" data-reveal>
       <div className="custom__head">
         <h3>Not taking the full package?</h3>
         <p className="lead">
@@ -76,7 +79,11 @@ export default function CustomPlan() {
                 >
                   <span className="tile__name">{s.name}</span>
                   <span className="tile__price">{formatNaira(price)}</span>
-                  {isSelected && <CheckIcon className="tile__check" />}
+                  {isSelected && (
+                    <span className="tile__check">
+                      <CheckIcon />
+                    </span>
+                  )}
                   {clash && (
                     <span className="tile__why">
                       Clashes with {subjectName(clash)}
@@ -103,11 +110,11 @@ export default function CustomPlan() {
             </ul>
           )}
           <p className="summary__fee">
-            <strong>{formatNaira(fee)}</strong> <span>/ month</span>
+            <strong>{formatNaira(shownFee)}</strong> <span>/ month</span>
           </p>
           <p className="summary__total">
             {PLAN_MONTHS} month total:{" "}
-            <strong>{formatNaira(fee * PLAN_MONTHS)}</strong>
+            <strong>{formatNaira(shownTotal)}</strong>
           </p>
           <p className="summary__hint">{hint}</p>
           <WhatsAppButton

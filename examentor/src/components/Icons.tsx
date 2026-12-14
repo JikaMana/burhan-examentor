@@ -137,3 +137,15 @@ export const CalendarIcon = ({ className }: IconProps) => (
     <path d="M3.5 10h17M8 3v4M16 3v4" />
   </Svg>
 );
+
+export const ArrowRightIcon = ({ className }: IconProps) => (
+  <Svg className={className}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </Svg>
+);
+
+export const ChevronRightIcon = ({ className }: IconProps) => (
+  <Svg className={className}>
+    <path d="M9 5l7 7-7 7" />
+  </Svg>
+);
