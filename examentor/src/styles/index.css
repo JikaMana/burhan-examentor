@@ -518,15 +518,13 @@ button {
 .live__chips {
   margin-top: 14px;
 }
+/* Flat note, not a tile: a left rule and a bare tick, so it reads as information */
 .chip-card {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border: 1px solid var(--sand);
-  border-radius: 18px;
-  background: #fffaf4;
-  box-shadow: 0 14px 30px -22px rgba(15, 27, 51, 0.5);
+  align-items: flex-start;
+  gap: 10px;
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--clay);
 }
 .chip-card strong {
   display: block;
@@ -535,19 +533,16 @@ button {
 }
 .chip-card small {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 .chip-card__tick {
-  display: grid;
-  place-items: center;
+  display: flex;
   flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--ok);
-  color: #fff;
-  font-size: 1.1rem;
+  margin-top: 0.1em;
+  color: var(--ok);
+  font-size: 1.3rem;
+  line-height: 1;
 }
 
 /* 7. Sections -------------------------------------------------------------- */
@@ -590,7 +585,7 @@ button {
 
 .features {
   display: grid;
-  gap: 16px;
+  gap: 36px 40px;
 }
 @media (min-width: 640px) {
   .features {
@@ -602,21 +597,17 @@ button {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+/* Open layout: a hairline rule and a plain icon, no box, so nothing looks clickable */
 .feature {
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
 }
 .feature__icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  margin-bottom: 18px;
-  border-radius: 14px;
-  background: #fbe9e0;
-  color: var(--clay-deep);
-  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 14px;
+  color: var(--brown);
+  font-size: 1.75rem;
+  line-height: 1;
 }
 .feature h3 {
   margin-bottom: 8px;
@@ -626,7 +617,9 @@ button {
   font-size: 0.975rem;
 }
 .feature .feature__note {
-  margin-top: 10px;
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--clay);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--brown);
@@ -661,23 +654,39 @@ button {
     grid-template-columns: repeat(5, 1fr);
   }
 }
+
+/* Steps: a vertical timeline on phones, an open row of big numerals on wider screens */
+.steps {
+  display: grid;
+}
 .step {
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper);
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 16px;
+  padding-bottom: 28px;
+}
+.step:last-child {
+  padding-bottom: 0;
+}
+.step::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 44px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--sand);
+}
+.step:last-child::before {
+  display: none;
 }
 .step__num {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  margin-bottom: 16px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 600;
-  font-size: 0.95rem;
+  grid-row: 1 / span 2;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--brown);
 }
 .step h3 {
   margin-bottom: 6px;
@@ -685,6 +694,30 @@ button {
 }
 .step p {
   font-size: 0.925rem;
+}
+@media (min-width: 640px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 28px;
+  }
+  .step {
+    display: block;
+    padding: 18px 0 0;
+    border-top: 2px solid var(--sand);
+  }
+  .step::before {
+    display: none;
+  }
+  .step__num {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+  }
+}
+@media (min-width: 1040px) {
+  .steps {
+    grid-template-columns: repeat(5, 1fr);
+  }
 }
 
 .assess {
