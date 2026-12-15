@@ -71,7 +71,7 @@ export default function Hero({
                 alt="A student in a school shirt taking notes while watching a live maths class on a laptop"
                 width="1080"
                 height="607"
-                fetchpriority="high"
+                fetchPriority="high"
               />
             </div>
 
